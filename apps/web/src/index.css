@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --border-color: #e5e7eb;
+}
+
+.dark {
+  --bg-primary: #0f0f0f;
+  --bg-secondary: #1a1a1a;
+  --text-primary: #f9fafb;
+  --text-secondary: #9ca3af;
+  --border-color: #2d2d2d;
+}
+
+body {
+  @apply bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-gray-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400 dark:bg-gray-600;
+}
+
+/* Code block styling */
+.code-block {
+  @apply font-mono text-sm bg-[var(--bg-secondary)] rounded-lg p-4 overflow-x-auto;
+}
+
+/* Textarea styling */
+.schema-input {
+  @apply w-full min-h-[200px] p-4 font-mono text-sm bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-lg resize-y focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent;
+}
+
+/* Button variants */
+.btn-primary {
+  @apply px-4 py-2 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+}
+
+.btn-secondary {
+  @apply px-4 py-2 bg-[var(--bg-secondary)] text-[var(--text-primary)] font-medium rounded-lg border border-[var(--border-color)] hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+}
+
+/* Format badge */
+.format-badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-200;
+}
+
+/* Split pane */
+.split-pane {
+  @apply flex h-[calc(100vh-4rem)];
+}
+
+.split-pane-left {
+  @apply w-[400px] min-w-[300px] max-w-[600px] border-r border-[var(--border-color)] overflow-y-auto;
+}
+
+.split-pane-right {
+  @apply flex-1 overflow-y-auto;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .split-pane {
+    @apply flex-col;
+  }
+
+  .split-pane-left {
+    @apply w-full min-w-0 max-w-none border-r-0 border-b max-h-[50vh];
+  }
+
+  .split-pane-right {
+    @apply flex-1;
+  }
+}
+
+@media (max-width: 768px) {
+  .schema-input {
+    @apply min-h-[150px] text-xs;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    @apply px-3 py-1.5 text-sm;
+  }
+}
